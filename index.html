@@ -135,6 +135,29 @@ body{font-family:'DM Sans',sans-serif;background:var(--w);color:var(--n);display
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;background:#0A0A0A;z-index:99999;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif">
+  <div style="max-width:340px;width:90%;text-align:center;color:#fff">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;color:#FF3B00;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px">Maldito Caos · Preview privado</div>
+    <h1 style="font-size:22px;font-weight:700;margin-bottom:6px">Wireframe Innova Salud 2026</h1>
+    <p style="font-size:13px;color:#999;margin-bottom:22px">Ingresa la clave para ver la propuesta visual.</p>
+    <input id="gpass" type="password" placeholder="Clave de acceso" style="width:100%;padding:12px 14px;background:#1a1a1a;border:1px solid #333;color:#fff;font-size:14px;font-family:inherit;outline:none;margin-bottom:10px" autofocus>
+    <button id="gbtn" style="width:100%;padding:12px;background:#FF3B00;color:#fff;border:0;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;letter-spacing:.04em;text-transform:uppercase">Entrar</button>
+    <div id="gerr" style="font-size:12px;color:#FF3B00;margin-top:10px;min-height:16px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='innova2026';
+  if(sessionStorage.getItem('isg')==='1'){document.getElementById('gate').remove();return;}
+  function tryIn(){
+    var v=document.getElementById('gpass').value.trim().toLowerCase();
+    if(v===KEY){sessionStorage.setItem('isg','1');document.getElementById('gate').remove();}
+    else{document.getElementById('gerr').textContent='Clave incorrecta';}
+  }
+  document.getElementById('gbtn').onclick=tryIn;
+  document.getElementById('gpass').addEventListener('keydown',function(e){if(e.key==='Enter')tryIn();});
+})();
+</script>
 
 <aside class="sb">
   <div class="sb-brand">Innova Salud 2026</div>
