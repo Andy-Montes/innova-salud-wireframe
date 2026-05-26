@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe · Innova Salud 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--n:#0A0A0A;--o:#FF3B00;--w:#FFFFFF;--g:#F4F4F2;--gm:#D0D0CC;--gt:#666660;--b:#E0E0DC}
+body{font-family:'DM Sans',sans-serif;background:var(--w);color:var(--n);display:flex;min-height:100vh;font-size:14px}
+
+/* SIDEBAR */
+.sb{width:220px;flex-shrink:0;background:var(--n);min-height:100vh;position:fixed;top:0;left:0;padding:20px 14px;display:flex;flex-direction:column;overflow-y:auto}
+.sb-brand{font-family:'DM Mono',monospace;font-size:10px;color:var(--o);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.sb-title{font-size:14px;font-weight:700;color:var(--w);padding-bottom:14px;border-bottom:1px solid #2A2A2A;margin-bottom:12px;line-height:1.3}
+.sb-g{font-family:'DM Mono',monospace;font-size:9px;color:#666;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 5px;padding-left:2px}
+.ni{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:5px;cursor:pointer;text-decoration:none;margin-bottom:2px;transition:background .1s}
+.ni:hover{background:#1E1E1E}
+.ni.a{background:var(--o)}
+.ni-num{font-family:'DM Mono',monospace;font-size:10px;color:#555;width:26px;flex-shrink:0;font-weight:500}
+.ni.a .ni-num{color:rgba(255,255,255,.6)}
+.ni-txt{font-size:12px;color:#999;line-height:1.2;font-weight:500}
+.ni.a .ni-txt{color:var(--w)}
+.ni:hover .ni-txt{color:#ccc}
+.ni:hover .ni-num{color:#888}
+.sb-foot{margin-top:auto;padding-top:14px;border-top:1px solid #1E1E1E;font-size:10px;color:#555;line-height:1.6}
+
+/* MAIN */
+.main{margin-left:220px;flex:1;min-height:100vh;display:flex;flex-direction:column}
+
+/* MODULE VIEW */
+.mv{display:none;flex:1;flex-direction:column;min-height:100vh}
+.mv.a{display:flex}
+
+/* TOP BAR */
+.topbar{padding:14px 36px;border-bottom:2px solid var(--n);display:flex;align-items:center;justify-content:space-between;background:var(--w)}
+.mod-id{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;background:var(--n);color:var(--w);padding:4px 10px;border-radius:4px}
+.mod-page{font-size:13px;color:var(--gt);font-weight:500}
+.sheet-tag{font-family:'DM Mono',monospace;font-size:10px;background:var(--n);color:var(--w);padding:4px 10px;border-radius:4px;border:2px solid var(--o)}
+
+/* CONTENT */
+.content{flex:1;display:flex;overflow:hidden}
+
+/* LEFT: explanation */
+.explain{width:360px;flex-shrink:0;padding:32px 28px;border-right:2px solid var(--b);display:flex;flex-direction:column;gap:20px;overflow-y:auto;background:var(--w)}
+.mod-name{font-size:22px;font-weight:700;line-height:1.25;margin-bottom:4px}
+.mod-what{font-size:13px;color:#444;line-height:1.7}
+.mod-what strong{color:var(--n)}
+
+.role-block{display:flex;flex-direction:column;gap:10px}
+.role{border-radius:6px;padding:14px 16px}
+.role.andrea{background:var(--g);border-left:4px solid var(--n)}
+.role.equipo{background:#FFF3F0;border-left:4px solid var(--o)}
+.role-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.role.andrea .role-label{color:var(--n)}
+.role.equipo .role-label{color:var(--o)}
+.role-text{font-size:13px;color:#222;line-height:1.65}
+.role-text li{margin-left:16px;margin-bottom:4px}
+.role-text ul{margin-top:2px}
+
+.deadline{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--g);border-radius:6px;border:1.5px solid var(--b)}
+.deadline-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.deadline-text{font-size:13px;color:#222;line-height:1.5}
+.deadline-text strong{color:var(--o);font-weight:700}
+
+/* RIGHT: wireframe */
+.wf-area{flex:1;padding:32px 36px;overflow-y:auto;display:flex;flex-direction:column}
+.wf-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--gt);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.wf-frame{width:100%;max-width:560px;border:2px solid var(--n);border-radius:8px;overflow:hidden;box-shadow:4px 4px 0 var(--n)}
+.wf-bar{background:var(--n);padding:9px 14px;display:flex;align-items:center;gap:6px}
+.wf-dot{width:8px;height:8px;border-radius:50%;background:#333}
+.wf-url{font-family:'DM Mono',monospace;font-size:10px;color:#666;margin-left:6px}
+
+/* wireframe elements */
+.wf-hdr{background:var(--g);border-bottom:1.5px solid var(--b);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.wf-logo{background:var(--gm);width:78px;height:22px;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.wf-logo span{font-family:'DM Mono',monospace;font-size:7px;color:var(--gt)}
+.wf-nav{display:flex;gap:5px}
+.wf-np{background:var(--gm);height:16px;border-radius:2px;padding:0 7px;display:flex;align-items:center}
+.wf-np span,.wf-nb span{font-family:'DM Mono',monospace;font-size:7px;white-space:nowrap}
+.wf-np span{color:var(--gt)}
+.wf-nb{background:var(--n);height:16px;border-radius:2px;padding:0 7px;display:flex;align-items:center}
+.wf-nb span{color:var(--w)}
+
+.wf-sec{padding:16px;border-bottom:1.5px solid var(--b);background:var(--w)}
+.wf-sec:last-child{border-bottom:none}
+.wf-sec.alt{background:var(--g)}
+.wf-sec.dark{background:var(--n)}
+
+.wf-sec-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--o);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.wf-sec-label .mid{background:var(--n);color:var(--w);font-size:8px;padding:2px 5px;border-radius:2px}
+
+.wl{background:var(--gm);height:9px;border-radius:2px;margin-bottom:5px}
+.wl.xl{width:62%;height:18px}
+.wl.lg{width:47%}
+.wl.md{width:33%}
+.wl.sm{width:20%;height:7px}
+.wl.dk{background:#222}
+
+.wbtn{display:inline-flex;align-items:center;justify-content:center;background:var(--n);border-radius:3px;height:24px;padding:0 12px;margin-top:6px;margin-right:6px}
+.wbtn span{font-family:'DM Mono',monospace;font-size:8px;color:var(--w);white-space:nowrap}
+.wbtn.o{background:transparent;border:1.5px solid var(--gm)}
+.wbtn.o span{color:var(--gt)}
+
+.wgrid{display:grid;gap:8px;margin-top:8px}
+.wgrid.c2{grid-template-columns:repeat(2,1fr)}
+.wgrid.c3{grid-template-columns:repeat(3,1fr)}
+.wgrid.c4{grid-template-columns:repeat(4,1fr)}
+.wcard{background:var(--w);border:1.5px solid var(--b);border-radius:4px;padding:9px;display:flex;flex-direction:column;gap:4px}
+.wcard.alt{background:var(--g)}
+.wimg{background:var(--g);border:1.5px solid var(--b);border-radius:3px;display:flex;align-items:center;justify-content:center}
+.wimg span{font-family:'DM Mono',monospace;font-size:7px;color:var(--gt)}
+.wlbox{background:var(--g);border:1.5px solid var(--b);border-radius:3px;height:24px;padding:0 8px;display:flex;align-items:center;justify-content:center}
+.wlbox span{font-family:'DM Mono',monospace;font-size:7px;color:var(--gt)}
+.wlrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.win{background:var(--w);border:1.5px solid var(--b);height:26px;border-radius:3px;display:flex;align-items:center;padding:0 8px;margin-bottom:5px}
+.win span{font-family:'DM Mono',monospace;font-size:8px;color:var(--gm)}
+.wta{background:var(--w);border:1.5px solid var(--b);height:52px;border-radius:3px;margin-bottom:5px}
+.wmap{background:#EEF4E8;border:1.5px solid #C8D8BC;height:75px;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.wmap span{font-family:'DM Mono',monospace;font-size:9px;color:#6A8A5A}
+.wday{background:var(--n);padding:5px 10px;border-radius:3px;margin:8px 0 4px}
+.wday span{font-family:'DM Mono',monospace;font-size:8px;color:var(--w)}
+.war{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--b)}
+.war:last-child{border-bottom:none}
+.wat{font-family:'DM Mono',monospace;font-size:8px;color:var(--o);width:76px;flex-shrink:0;padding-top:1px}
+.wac{flex:1;display:flex;flex-direction:column;gap:3px}
+
+/* NAV ARROWS */
+.nav-arrows{padding:16px 36px;border-top:2px solid var(--n);display:flex;align-items:center;justify-content:space-between;background:var(--w)}
+.nav-btn{display:flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--n);border-radius:6px;cursor:pointer;background:var(--w);font-size:13px;font-weight:600;transition:all .12s;text-decoration:none;color:var(--n)}
+.nav-btn:hover{background:var(--n);color:var(--w)}
+.nav-btn.disabled{opacity:.2;pointer-events:none}
+.nav-progress{font-family:'DM Mono',monospace;font-size:12px;color:var(--gt)}
+</style>
+</head>
+<body>
+
+<aside class="sb">
+  <div class="sb-brand">Innova Salud 2026</div>
+  <div class="sb-title">Wireframe del Sitio</div>
+  <div class="sb-g">Antes de empezar</div>
+  <a class="ni a" onclick="go(0,this)" href="#"><span class="ni-num">M01</span><span class="ni-txt">Dominio</span></a>
+  <a class="ni" onclick="go(1,this)" href="#"><span class="ni-num">M02</span><span class="ni-txt">Logo</span></a>
+  <div class="sb-g">Elementos globales</div>
+  <a class="ni" onclick="go(2,this)" href="#"><span class="ni-num">M03</span><span class="ni-txt">Header</span></a>
+  <a class="ni" onclick="go(3,this)" href="#"><span class="ni-num">M04</span><span class="ni-txt">Footer</span></a>
+  <div class="sb-g">Home</div>
+  <a class="ni" onclick="go(4,this)" href="#"><span class="ni-num">M05</span><span class="ni-txt">Hero</span></a>
+  <a class="ni" onclick="go(5,this)" href="#"><span class="ni-num">M06</span><span class="ni-txt">Acerca del evento</span></a>
+  <a class="ni" onclick="go(6,this)" href="#"><span class="ni-num">M07</span><span class="ni-txt">Expositores</span></a>
+  <a class="ni" onclick="go(7,this)" href="#"><span class="ni-num">M08</span><span class="ni-txt">Sponsors</span></a>
+  <div class="sb-g">Programa</div>
+  <a class="ni" onclick="go(8,this)" href="#"><span class="ni-num">M09</span><span class="ni-txt">Encabezado + PDF</span></a>
+  <a class="ni" onclick="go(9,this)" href="#"><span class="ni-num">M10</span><span class="ni-txt">Día 1 — Mañana</span></a>
+  <a class="ni" onclick="go(10,this)" href="#"><span class="ni-num">M11</span><span class="ni-txt">Día 1 — Tarde</span></a>
+  <a class="ni" onclick="go(11,this)" href="#"><span class="ni-num">M12</span><span class="ni-txt">Día 2 — Mañana</span></a>
+  <a class="ni" onclick="go(12,this)" href="#"><span class="ni-num">M13</span><span class="ni-txt">Día 2 — Tarde</span></a>
+  <div class="sb-g">Challenge</div>
+  <a class="ni" onclick="go(13,this)" href="#"><span class="ni-num">M14</span><span class="ni-txt">Descripción</span></a>
+  <a class="ni" onclick="go(14,this)" href="#"><span class="ni-num">M15</span><span class="ni-txt">Desafíos</span></a>
+  <a class="ni" onclick="go(15,this)" href="#"><span class="ni-num">M16</span><span class="ni-txt">Formulario F2</span></a>
+  <div class="sb-g">Otras páginas</div>
+  <a class="ni" onclick="go(16,this)" href="#"><span class="ni-num">M17</span><span class="ni-txt">Feria de Innovación</span></a>
+  <a class="ni" onclick="go(17,this)" href="#"><span class="ni-num">M18</span><span class="ni-txt">Inscripción F1</span></a>
+  <a class="ni" onclick="go(18,this)" href="#"><span class="ni-num">M19</span><span class="ni-txt">Sponsors F3</span></div>
+  <a class="ni" onclick="go(19,this)" href="#"><span class="ni-num">M20</span><span class="ni-txt">Contacto F4</span></a>
+  <div class="sb-foot">Estructura del sitio, no diseño final. Colores y tipografías se definen después.</div>
+</aside>
+
+<div class="main">
+
+<!-- M01 -->
+<div class="mv a" id="m0">
+  <div class="topbar"><span class="mod-id">M01</span><span class="mod-page">Antes de empezar</span><span class="sheet-tag">Sheet · hoja 8 pendientes</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Dominio del sitio web</div><div class="mod-what">El dominio es la dirección web donde vivirá el sitio, por ejemplo: <strong>innovasalud2026.cl</strong>. El equipo debe comprarlo y compartir los accesos con Andrea para que pueda publicar el sitio en esa dirección.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Configura el servidor y conecta el dominio al sitio una vez que el equipo entregue los accesos.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Nombre del dominio comprado</li><li>Proveedor (NIC Chile, GoDaddy, etc.)</li><li>Acceso al panel de control del hosting</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">Fecha límite: <strong>23 junio</strong>. Sin esto el sitio no puede publicarse.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Así se verá en el navegador</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl ← dominio del equipo</span></div>
+        <div class="wf-sec" style="min-height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px">
+          <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--gt)">El sitio aparece aquí</div>
+          <div style="font-family:'DM Mono',monospace;font-size:8px;color:var(--gm)">en el dominio que el equipo compra</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn disabled" href="#">← Anterior</a><span class="nav-progress">1 de 20</span><a class="nav-btn" onclick="go(1,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M02 -->
+<div class="mv" id="m1">
+  <div class="topbar"><span class="mod-id">M02</span><span class="mod-page">Antes de empezar</span><span class="sheet-tag">Sheet · hoja 8 pendientes</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Logo de Innova Salud 2026</div><div class="mod-what">El logo es la base de toda la identidad visual del sitio. Aparece en el header, el footer, los emails y todos los materiales. El concepto ya está definido: cerebro + paraíso. Andrea desarrolla las propuestas y el equipo elige.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Desarrolla 3–4 propuestas de logo y las envía el miércoles 4 junio. Una vez elegida, exporta SVG, PNG web, PNG impresión, versión oscura y clara.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo hace</div><div class="role-text"><ul><li>Elige UNA propuesta</li><li>Da feedback específico si hay ajustes</li><li>Aprueba por escrito — esta aprobación es definitiva</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">El equipo aprueba el logo antes del <strong>20 junio</strong>. Sin logo aprobado no puede arrancar el desarrollo visual.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Versiones del logo</div>
+      <div style="display:flex;flex-direction:column;gap:12px;width:100%;max-width:500px">
+        <div style="background:var(--n);border-radius:8px;padding:28px;display:flex;align-items:center;justify-content:center">
+          <div style="background:#1a1a1a;width:120px;height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center"><span style="font-family:'DM Mono',monospace;font-size:8px;color:#333">logo · fondo oscuro</span></div>
+        </div>
+        <div style="background:var(--g);border:2px solid var(--b);border-radius:8px;padding:28px;display:flex;align-items:center;justify-content:center">
+          <div style="background:var(--gm);width:120px;height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center"><span style="font-family:'DM Mono',monospace;font-size:8px;color:var(--gt)">logo · fondo claro</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(0,null)" href="#">← Anterior</a><span class="nav-progress">2 de 20</span><a class="nav-btn" onclick="go(2,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M03 -->
+<div class="mv" id="m2">
+  <div class="topbar"><span class="mod-id">M03</span><span class="mod-page">Elemento global — todas las páginas</span><span class="sheet-tag">Sheet · hoja 2 · header</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Header — barra de navegación</div><div class="mod-what">La barra superior que aparece en <strong>todas las páginas</strong> del sitio. Siempre visible aunque el visitante haga scroll. Contiene el logo y los links a cada sección. En celular, el menú se convierte en un ícono de tres líneas (☰).</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Programa la barra, el comportamiento al hacer scroll y el menú hamburguesa para celular.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo confirma</div><div class="role-text"><ul><li>¿Los nombres del menú están bien? Home · Programa · Challenge · Feria de Innovación · Inscripción · Sponsors · Contacto</li><li>Si alguno cambia de nombre, indicarlo antes del 20 junio</li><li>Entregar el logo aprobado (M02)</li></ul></div></div>
+      </div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve el header</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl</span></div>
+        <div class="wf-hdr">
+          <div class="wf-logo"><span>Logo IS 2026</span></div>
+          <div class="wf-nav">
+            <div class="wf-np"><span>Home</span></div>
+            <div class="wf-np"><span>Programa</span></div>
+            <div class="wf-np"><span>Challenge</span></div>
+            <div class="wf-np"><span>Feria</span></div>
+            <div class="wf-np"><span>Inscripción</span></div>
+            <div class="wf-np"><span>Contacto</span></div>
+          </div>
+        </div>
+        <div class="wf-sec" style="min-height:80px;display:flex;align-items:center;justify-content:center"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--gm)">← contenido de la página →</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(1,null)" href="#">← Anterior</a><span class="nav-progress">3 de 20</span><a class="nav-btn" onclick="go(3,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M04 -->
+<div class="mv" id="m3">
+  <div class="topbar"><span class="mod-id">M04</span><span class="mod-page">Elemento global — todas las páginas</span><span class="sheet-tag">Sheet · hoja 2 · footer</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Footer — pie de página</div><div class="mod-what">El bloque inferior que aparece en <strong>todas las páginas</strong>. Muestra información de contacto, redes sociales y los logos de quienes organizan el evento.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Programa el footer y su versión responsive para celular.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Email oficial del evento</li><li>Teléfono de contacto</li><li>Dirección exacta UNAB, Viña del Mar</li><li>Links de redes sociales (LinkedIn, Instagram, YouTube)</li><li>Logos de CORFO, Viraliza Eventos y UNAB en SVG o PNG transparente</li></ul></div></div>
+      </div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve el footer</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl</span></div>
+        <div class="wf-sec" style="min-height:40px;display:flex;align-items:center;justify-content:center"><span style="font-family:'DM Mono',monospace;font-size:9px;color:var(--gm)">← contenido de la página →</span></div>
+        <div class="wf-sec dark" style="padding:16px 14px">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div class="wf-logo" style="background:#1a1a1a;border:none"><span style="color:#333">Logo IS 2026</span></div>
+              <div class="wl dk" style="width:100px"></div>
+              <div class="wl dk" style="width:80px"></div>
+              <div class="wl dk" style="width:120px"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div class="wl dk" style="width:60px"></div>
+              <div class="wl dk" style="width:55px"></div>
+              <div class="wl dk" style="width:65px"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;gap:4px"><div style="width:20px;height:20px;background:#1a1a1a;border-radius:3px"></div><div style="width:20px;height:20px;background:#1a1a1a;border-radius:3px"></div><div style="width:20px;height:20px;background:#1a1a1a;border-radius:3px"></div></div>
+              <div style="display:flex;gap:4px">
+                <div class="wlbox" style="background:#1a1a1a;border-color:#2a2a2a"><span style="color:#333">CORFO</span></div>
+                <div class="wlbox" style="background:#1a1a1a;border-color:#2a2a2a"><span style="color:#333">UNAB</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(2,null)" href="#">← Anterior</a><span class="nav-progress">4 de 20</span><a class="nav-btn" onclick="go(4,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M05 -->
+<div class="mv" id="m4">
+  <div class="topbar"><span class="mod-id">M05</span><span class="mod-page">Home — página de inicio</span><span class="sheet-tag">Sheet · hoja 3 · Home</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Hero — pantalla principal</div><div class="mod-what">Lo primero que ve el visitante al entrar. Ocupa toda la pantalla. Tiene un <strong>contador regresivo en tiempo real</strong> que muestra los días que faltan para el 14 de octubre, el título del evento, una frase descriptiva y el botón principal para inscribirse.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Programa el contador (se actualiza solo), el diseño y la imagen o video de fondo.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Título oficial del evento</li><li>Frase descriptiva (máximo 2 líneas)</li><li>Texto del botón (ej: "Inscríbete aquí")</li><li>Imagen o video de fondo si tienen</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">Completar en hoja 3 del sheet antes del <strong>20 junio</strong>.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve el Hero</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl</span></div>
+        <div class="wf-hdr"><div class="wf-logo"><span>Logo IS 2026</span></div><div class="wf-nav"><div class="wf-nb"><span>Home</span></div><div class="wf-np"><span>Programa</span></div></div></div>
+        <div class="wf-sec alt" style="min-height:160px;padding:20px 14px">
+          <div class="wf-sec-label"><span class="mid">M05</span> Hero</div>
+          <div style="background:var(--w);border:1.5px solid var(--b);border-radius:3px;display:inline-flex;align-items:center;padding:3px 8px;margin-bottom:10px"><span style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gt)">⏱ 143 días · 14 octubre 2026</span></div>
+          <div class="wl xl"></div>
+          <div class="wl lg"></div>
+          <div class="wl md"></div>
+          <div class="wbtn"><span>Inscríbete aquí</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(3,null)" href="#">← Anterior</a><span class="nav-progress">5 de 20</span><a class="nav-btn" onclick="go(5,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M06 -->
+<div class="mv" id="m5">
+  <div class="topbar"><span class="mod-id">M06</span><span class="mod-page">Home — página de inicio</span><span class="sheet-tag">Sheet · hoja 3 · Home</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Acerca del evento</div><div class="mod-what">Sección que explica qué es Innova Salud 2026: su propósito, los ejes temáticos que aborda, a quién está dirigido y el respaldo de CORFO. Es el texto principal de presentación del evento.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Diseña y programa la sección con el contenido que entrega el equipo.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo redacta</div><div class="role-text"><ul><li>Descripción del evento (3–5 líneas)</li><li>Ejes temáticos (ej: salud digital, innovación clínica)</li><li>A quién está dirigido</li><li>Mención del respaldo CORFO</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">Completar en hoja 3 del sheet antes del <strong>20 junio</strong>.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve la sección</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl</span></div>
+        <div class="wf-sec" style="padding:20px 14px">
+          <div class="wf-sec-label"><span class="mid">M06</span> Acerca del evento</div>
+          <div style="display:flex;gap:14px">
+            <div style="flex:1;display:flex;flex-direction:column;gap:4px"><div class="wl" style="width:88%"></div><div class="wl" style="width:72%"></div><div class="wl" style="width:80%"></div><div class="wl" style="width:60%"></div></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:4px"><div class="wl" style="width:76%"></div><div class="wl" style="width:55%"></div><div class="wl" style="width:82%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(4,null)" href="#">← Anterior</a><span class="nav-progress">6 de 20</span><a class="nav-btn" onclick="go(6,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M07 -->
+<div class="mv" id="m6">
+  <div class="topbar"><span class="mod-id">M07</span><span class="mod-page">Home — página de inicio</span><span class="sheet-tag">Sheet · hoja 3 · Home</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Expositores destacados</div><div class="mod-what">Grilla con los speakers principales del evento. Cada card muestra la foto del expositor, su nombre, cargo y empresa. Al fondo hay un botón que lleva a la página del programa completo.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Programa la grilla de cards y el botón al programa.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega por cada speaker</div><div class="role-text"><ul><li>Foto (mín 800×800px, fondo neutro o recortada)</li><li>Nombre completo</li><li>Cargo</li><li>Empresa o institución</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">Fotos y datos de speakers antes del <strong>20 junio</strong>.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve la grilla de speakers</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl</span></div>
+        <div class="wf-sec alt" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M07</span> Expositores</div>
+          <div class="wgrid c4">
+            <div class="wcard"><div class="wimg" style="height:48px"><span>foto</span></div><div class="wl sm"></div><div class="wl sm" style="width:65%"></div><div class="wl sm" style="width:78%"></div></div>
+            <div class="wcard"><div class="wimg" style="height:48px"><span>foto</span></div><div class="wl sm"></div><div class="wl sm" style="width:65%"></div><div class="wl sm" style="width:78%"></div></div>
+            <div class="wcard"><div class="wimg" style="height:48px"><span>foto</span></div><div class="wl sm"></div><div class="wl sm" style="width:65%"></div><div class="wl sm" style="width:78%"></div></div>
+            <div class="wcard"><div class="wimg" style="height:48px"><span>foto</span></div><div class="wl sm"></div><div class="wl sm" style="width:65%"></div><div class="wl sm" style="width:78%"></div></div>
+          </div>
+          <div class="wbtn o" style="margin-top:8px"><span>Ver programa completo</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(5,null)" href="#">← Anterior</a><span class="nav-progress">7 de 20</span><a class="nav-btn" onclick="go(7,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M08 -->
+<div class="mv" id="m7">
+  <div class="topbar"><span class="mod-id">M08</span><span class="mod-page">Home — página de inicio</span><span class="sheet-tag">Sheet · hoja 3 · Home</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Organizan / Auspiciadores / Colaboradores</div><div class="mod-what">Filas de logos al final de la página de inicio, organizados por categoría. Los auspiciadores se dividen en tres niveles según su aporte: <strong>Premium</strong> (los más destacados, logos más grandes), <strong>Gold</strong> y <strong>Silver</strong>.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Programa la grilla de logos organizada por categorías.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Logos en SVG o PNG con fondo transparente</li><li>Separados por categoría: Premium / Gold / Silver / Colaboradores / Media Partners</li><li>Si una categoría no aplica, indicarlo</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">Todos los logos antes del <strong>20 junio</strong>.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ven los logos</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl</span></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M08</span> Sponsors</div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gt);margin-bottom:4px">PREMIUM</div>
+          <div class="wlrow"><div class="wlbox" style="width:80px;height:30px"><span>Logo</span></div><div class="wlbox" style="width:80px;height:30px"><span>Logo</span></div></div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gt);margin:8px 0 4px">GOLD · SILVER</div>
+          <div class="wlrow"><div class="wlbox"><span>Logo</span></div><div class="wlbox"><span>Logo</span></div><div class="wlbox"><span>Logo</span></div><div class="wlbox"><span>Logo</span></div></div>
+          <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gt);margin:8px 0 4px">COLABORADORES · MEDIA</div>
+          <div class="wlrow"><div class="wlbox"><span>Logo</span></div><div class="wlbox"><span>Logo</span></div><div class="wlbox"><span>Logo</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(6,null)" href="#">← Anterior</a><span class="nav-progress">8 de 20</span><a class="nav-btn" onclick="go(8,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M09 -->
+<div class="mv" id="m8">
+  <div class="topbar"><span class="mod-id">M09</span><span class="mod-page">Programa — agenda del evento</span><span class="sheet-tag">Sheet · hoja 4 · Programa</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Encabezado del Programa + descarga PDF</div><div class="mod-what">La parte superior de la página del programa. Muestra el título, el lugar del evento y dos botones: uno para inscribirse y otro para descargar el programa completo en PDF.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Diseña el encabezado y programa el botón de descarga.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Título de la sección</li><li>Lugar exacto del evento (nombre del recinto + dirección)</li><li>PDF final del programa (para el botón de descarga)</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">PDF del programa antes del <strong>7 julio</strong>.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve el encabezado</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/programa</span></div>
+        <div class="wf-hdr"><div class="wf-logo"><span>Logo IS 2026</span></div><div class="wf-nav"><div class="wf-np"><span>Home</span></div><div class="wf-nb"><span>Programa</span></div></div></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M09</span> Encabezado</div>
+          <div class="wl xl" style="margin-bottom:5px"></div>
+          <div class="wl md" style="margin-bottom:10px"></div>
+          <div><div class="wbtn"><span>Inscríbete</span></div><div class="wbtn o"><span>Descargar PDF</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(7,null)" href="#">← Anterior</a><span class="nav-progress">9 de 20</span><a class="nav-btn" onclick="go(9,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M10 -->
+<div class="mv" id="m9">
+  <div class="topbar"><span class="mod-id">M10</span><span class="mod-page">Programa — agenda del evento</span><span class="sheet-tag">Sheet · hoja 4 · Programa</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Agenda Día 1 — Mañana (14 oct)</div><div class="mod-what">Tabla con todas las actividades del bloque AM del primer día. Incluye la acreditación, bienvenida de autoridades, las charlas con datos de cada ponente, el coffee break y el cierre del bloque.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Diseña y programa la tabla de agenda.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega por cada actividad</div><div class="role-text"><ul><li>Hora de inicio y término</li><li>Tipo: acreditación / bienvenida / charla / coffee / cierre</li><li>Si es charla: título, nombre del ponente, cargo, empresa y descripción breve (2–3 líneas)</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">Agenda completa antes del <strong>20 junio</strong>.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve la agenda AM</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/programa</span></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M10</span> Día 1 — Mañana</div>
+          <div class="wday"><span>BLOQUE AM · 14 OCTUBRE · MAÑANA</span></div>
+          <div class="war"><span class="wat">09:00–09:30</span><div class="wac"><div class="wl sm" style="width:28%"></div></div></div>
+          <div class="war"><span class="wat">09:30–10:15</span><div class="wac"><div class="wl sm" style="width:52%"></div><div class="wl sm" style="width:36%;background:var(--gm)"></div></div></div>
+          <div class="war"><span class="wat">10:15–10:30</span><div class="wac"><div class="wl sm" style="width:18%"></div></div></div>
+          <div class="war"><span class="wat">10:30–11:15</span><div class="wac"><div class="wl sm" style="width:48%"></div><div class="wl sm" style="width:33%;background:var(--gm)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(8,null)" href="#">← Anterior</a><span class="nav-progress">10 de 20</span><a class="nav-btn" onclick="go(10,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M11 -->
+<div class="mv" id="m10">
+  <div class="topbar"><span class="mod-id">M11</span><span class="mod-page">Programa — agenda del evento</span><span class="sheet-tag">Sheet · hoja 4 · Programa</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Agenda Día 1 — Tarde (14 oct)</div><div class="mod-what">Tabla con las actividades del bloque PM del primer día. Misma estructura que el bloque AM: charlas con datos completos del ponente, coffee break y cierre.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Diseña y programa la tabla de agenda PM.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Hora de inicio y término del bloque</li><li>Actividades: mismos campos que el bloque AM (hora, tipo, datos de charlas)</li></ul></div></div>
+      </div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve la agenda PM</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/programa</span></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M11</span> Día 1 — Tarde</div>
+          <div class="wday"><span>BLOQUE PM · 14 OCTUBRE · TARDE</span></div>
+          <div class="war"><span class="wat">14:00–14:45</span><div class="wac"><div class="wl sm" style="width:48%"></div><div class="wl sm" style="width:34%;background:var(--gm)"></div></div></div>
+          <div class="war"><span class="wat">14:45–15:30</span><div class="wac"><div class="wl sm" style="width:52%"></div><div class="wl sm" style="width:36%;background:var(--gm)"></div></div></div>
+          <div class="war"><span class="wat">15:30–15:45</span><div class="wac"><div class="wl sm" style="width:18%"></div></div></div>
+          <div class="war"><span class="wat">15:45–16:30</span><div class="wac"><div class="wl sm" style="width:44%"></div><div class="wl sm" style="width:30%;background:var(--gm)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(9,null)" href="#">← Anterior</a><span class="nav-progress">11 de 20</span><a class="nav-btn" onclick="go(11,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M12 -->
+<div class="mv" id="m11">
+  <div class="topbar"><span class="mod-id">M12</span><span class="mod-page">Programa — agenda del evento</span><span class="sheet-tag">Sheet · hoja 4 · Programa</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Agenda Día 2 — Mañana (15 oct)</div><div class="mod-what">Tabla con las actividades del bloque AM del segundo día. Misma estructura que el Día 1.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Diseña y programa la tabla. Misma estructura visual que el Día 1.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Hora de inicio del bloque</li><li>Actividades del día 2 mañana: mismos campos (hora, tipo, datos de cada charla)</li></ul></div></div>
+      </div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Misma estructura que el Día 1</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/programa</span></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M12</span> Día 2 — Mañana</div>
+          <div class="wday"><span>BLOQUE AM · 15 OCTUBRE · MAÑANA</span></div>
+          <div class="war"><span class="wat">09:00–09:30</span><div class="wac"><div class="wl sm" style="width:25%"></div></div></div>
+          <div class="war"><span class="wat">09:30–10:15</span><div class="wac"><div class="wl sm" style="width:50%"></div><div class="wl sm" style="width:34%;background:var(--gm)"></div></div></div>
+          <div class="war"><span class="wat">10:15–11:00</span><div class="wac"><div class="wl sm" style="width:46%"></div><div class="wl sm" style="width:32%;background:var(--gm)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(10,null)" href="#">← Anterior</a><span class="nav-progress">12 de 20</span><a class="nav-btn" onclick="go(12,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M13 -->
+<div class="mv" id="m12">
+  <div class="topbar"><span class="mod-id">M13</span><span class="mod-page">Programa — agenda del evento</span><span class="sheet-tag">Sheet · hoja 4 · Programa</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Agenda Día 2 — Tarde (15 oct)</div><div class="mod-what">Tabla con las actividades del bloque PM del segundo día. Misma estructura que los bloques anteriores.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Diseña y programa la tabla.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Hora de inicio del bloque PM del día 2</li><li>Actividades: mismos campos que los bloques anteriores</li></ul></div></div>
+      </div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Misma estructura que los bloques anteriores</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/programa</span></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M13</span> Día 2 — Tarde</div>
+          <div class="wday"><span>BLOQUE PM · 15 OCTUBRE · TARDE</span></div>
+          <div class="war"><span class="wat">14:00–14:45</span><div class="wac"><div class="wl sm" style="width:46%"></div><div class="wl sm" style="width:32%;background:var(--gm)"></div></div></div>
+          <div class="war"><span class="wat">14:45–15:30</span><div class="wac"><div class="wl sm" style="width:50%"></div><div class="wl sm" style="width:34%;background:var(--gm)"></div></div></div>
+          <div class="war"><span class="wat">15:30–16:00</span><div class="wac"><div class="wl sm" style="width:22%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(11,null)" href="#">← Anterior</a><span class="nav-progress">13 de 20</span><a class="nav-btn" onclick="go(13,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M14 -->
+<div class="mv" id="m13">
+  <div class="topbar"><span class="mod-id">M14</span><span class="mod-page">Challenge</span><span class="sheet-tag">Sheet · hoja 5 · Challenge</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Challenge — descripción de la iniciativa</div><div class="mod-what">Sección que explica qué es el Challenge: su propósito, quiénes pueden participar, las áreas temáticas y qué gana el ganador. También tiene el botón para descargar las bases en PDF.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Diseña y programa la sección y el botón de descarga de bases.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo redacta y entrega</div><div class="role-text"><ul><li>Qué es el challenge (2–3 párrafos)</li><li>Quiénes pueden participar</li><li>Áreas temáticas</li><li>Premio o beneficio para el ganador</li><li>PDF de las bases del challenge</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">PDF de bases antes del <strong>23 junio</strong>. Textos antes del <strong>20 junio</strong>.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve la descripción</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/challenge</span></div>
+        <div class="wf-hdr"><div class="wf-logo"><span>Logo IS 2026</span></div><div class="wf-nav"><div class="wf-np"><span>Home</span></div><div class="wf-nb"><span>Challenge</span></div></div></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M14</span> Challenge</div>
+          <div class="wl xl" style="margin-bottom:5px"></div>
+          <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:9px"><div class="wl" style="width:88%"></div><div class="wl" style="width:72%"></div><div class="wl" style="width:80%"></div></div>
+          <div class="wbtn o"><span>Descargar bases PDF</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(12,null)" href="#">← Anterior</a><span class="nav-progress">14 de 20</span><a class="nav-btn" onclick="go(14,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M15 -->
+<div class="mv" id="m14">
+  <div class="topbar"><span class="mod-id">M15</span><span class="mod-page">Challenge</span><span class="sheet-tag">Sheet · hoja 5 · Challenge</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Desafíos por categoría</div><div class="mod-what">Cada empresa o institución que participa presenta un desafío específico. Aparece como una card con el logo de la empresa, una descripción del problema que quieren resolver y un botón para descargar el PDF con todos los detalles.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Programa las cards de desafíos.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega por cada desafío</div><div class="role-text"><ul><li>Logo de la empresa (SVG o PNG transparente)</li><li>Nombre de la empresa</li><li>Descripción del problema (2–4 líneas)</li><li>PDF con los detalles completos del desafío</li><li>Categoría o sector (ej: salud digital)</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">Logos y PDFs de desafíos antes del <strong>23 junio</strong>.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ven los desafíos</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/challenge</span></div>
+        <div class="wf-sec alt" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M15</span> Desafíos</div>
+          <div class="wgrid c3">
+            <div class="wcard"><div class="wimg" style="height:30px"><span>logo empresa</span></div><div class="wl sm"></div><div class="wl sm" style="width:82%"></div><div class="wl sm" style="width:66%"></div><div class="wbtn o" style="width:100%;margin-top:5px"><span>Ver desafío PDF</span></div></div>
+            <div class="wcard"><div class="wimg" style="height:30px"><span>logo empresa</span></div><div class="wl sm"></div><div class="wl sm" style="width:82%"></div><div class="wl sm" style="width:66%"></div><div class="wbtn o" style="width:100%;margin-top:5px"><span>Ver desafío PDF</span></div></div>
+            <div class="wcard"><div class="wimg" style="height:30px"><span>logo empresa</span></div><div class="wl sm"></div><div class="wl sm" style="width:82%"></div><div class="wl sm" style="width:66%"></div><div class="wbtn o" style="width:100%;margin-top:5px"><span>Ver desafío PDF</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(13,null)" href="#">← Anterior</a><span class="nav-progress">15 de 20</span><a class="nav-btn" onclick="go(15,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M16 -->
+<div class="mv" id="m15">
+  <div class="topbar"><span class="mod-id">M16</span><span class="mod-page">Challenge</span><span class="sheet-tag">Sheet · hoja 5 · Challenge</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Formulario de postulación al Challenge · F2</div><div class="mod-what">Formulario integrado al sitio donde los participantes postulan directamente. Los datos quedan guardados automáticamente en Google Sheets para que el equipo los gestione.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Construye el formulario y lo conecta a Google Sheets.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo confirma</div><div class="role-text"><ul><li>¿Los campos propuestos están bien? Nombre / Email / Empresa / Desafío / Descripción de la solución</li><li>¿Falta algún campo adicional?</li></ul></div></div>
+      </div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve el formulario</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/challenge</span></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M16</span> Formulario F2</div>
+          <div style="background:var(--g);border:1.5px solid var(--b);border-radius:4px;padding:11px">
+            <div class="win"><span>Nombre completo</span></div>
+            <div class="win"><span>Email</span></div>
+            <div class="win"><span>Empresa o institución</span></div>
+            <div class="win"><span>Desafío al que postula</span></div>
+            <div class="wta"></div>
+            <div class="wbtn" style="width:100%"><span>Enviar postulación</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(14,null)" href="#">← Anterior</a><span class="nav-progress">16 de 20</span><a class="nav-btn" onclick="go(16,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M17 -->
+<div class="mv" id="m16">
+  <div class="topbar"><span class="mod-id">M17</span><span class="mod-page">Feria de Innovación</span><span class="sheet-tag">Sheet · hoja 6 · Feria</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Feria de Innovación</div><div class="mod-what">Página con el encabezado de la feria (fecha, horario y lugar) y una grilla de cards con cada expositor. Cada card muestra el logo, nombre, descripción de lo que presentan y el responsable del stand.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Diseña y programa la página completa.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Fecha exacta (¿14, 15 o ambos días?)</li><li>Horario exacto</li><li>Lugar específico dentro de UNAB</li><li>Por cada expositor: logo (SVG/PNG), nombre, descripción (3–5 líneas) y responsable del stand</li></ul></div></div>
+      </div>
+      <div class="deadline"><span class="deadline-icon">📅</span><div class="deadline-text">Datos completos antes del <strong>20 junio</strong>.</div></div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve la feria</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/feria</span></div>
+        <div class="wf-hdr"><div class="wf-logo"><span>Logo IS 2026</span></div><div class="wf-nav"><div class="wf-nb"><span>Feria</span></div></div></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M17</span> Feria</div>
+          <div class="wl xl" style="margin-bottom:7px"></div>
+          <div style="display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:4px"><div style="width:5px;height:5px;background:var(--o);border-radius:50%"></div><span style="font-size:10px;color:var(--gt)">14–15 oct</span></div>
+            <div style="display:flex;align-items:center;gap:4px"><div style="width:5px;height:5px;background:var(--o);border-radius:50%"></div><span style="font-size:10px;color:var(--gt)">HH:MM hrs</span></div>
+            <div style="display:flex;align-items:center;gap:4px"><div style="width:5px;height:5px;background:var(--o);border-radius:50%"></div><span style="font-size:10px;color:var(--gt)">UNAB, sala X</span></div>
+          </div>
+          <div class="wgrid c2">
+            <div class="wcard"><div class="wimg" style="height:36px"><span>logo</span></div><div class="wl sm"></div><div class="wl sm" style="width:85%"></div><div class="wl sm" style="width:70%"></div><div class="wl sm" style="width:48%;background:var(--gm)"></div></div>
+            <div class="wcard"><div class="wimg" style="height:36px"><span>logo</span></div><div class="wl sm"></div><div class="wl sm" style="width:85%"></div><div class="wl sm" style="width:70%"></div><div class="wl sm" style="width:48%;background:var(--gm)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(15,null)" href="#">← Anterior</a><span class="nav-progress">17 de 20</span><a class="nav-btn" onclick="go(17,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M18 -->
+<div class="mv" id="m17">
+  <div class="topbar"><span class="mod-id">M18</span><span class="mod-page">Inscripción</span><span class="sheet-tag">Sheet · hoja 7 · Inscripción</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Formulario de inscripción · F1</div><div class="mod-what">Página con el formulario de registro de asistentes, integrado al sitio y conectado automáticamente a Google Sheets. Cuando alguien se inscribe, los datos quedan guardados en tiempo real.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Construye el formulario y lo conecta a Google Sheets. Los datos llegan solos.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo confirma</div><div class="role-text"><ul><li>¿Los campos propuestos están bien? Nombre / Email / RUT / Cargo / Institución / Día(s) de asistencia</li><li>¿Necesitan algún campo adicional?</li></ul></div></div>
+      </div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve el formulario de inscripción</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/inscripcion</span></div>
+        <div class="wf-hdr"><div class="wf-logo"><span>Logo IS 2026</span></div><div class="wf-nav"><div class="wf-nb"><span>Inscripción</span></div></div></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M18</span> Formulario F1</div>
+          <div class="wl xl" style="margin-bottom:5px"></div><div class="wl md" style="margin-bottom:10px"></div>
+          <div style="background:var(--g);border:1.5px solid var(--b);border-radius:4px;padding:10px">
+            <div class="win"><span>Nombre completo</span></div>
+            <div class="win"><span>Email</span></div>
+            <div class="win"><span>RUT</span></div>
+            <div class="win"><span>Cargo</span></div>
+            <div class="win"><span>Institución / Empresa</span></div>
+            <div class="win"><span>Día(s) de asistencia</span></div>
+            <div class="wbtn" style="width:100%"><span>Enviar inscripción</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(16,null)" href="#">← Anterior</a><span class="nav-progress">18 de 20</span><a class="nav-btn" onclick="go(18,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M19 -->
+<div class="mv" id="m18">
+  <div class="topbar"><span class="mod-id">M19</span><span class="mod-page">Sponsors</span><span class="sheet-tag">Sheet · hoja 7 · Inscripción y Contacto</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Formulario de interés de sponsors · F3</div><div class="mod-what">Página donde empresas interesadas en auspiciar el evento dejan sus datos de contacto. Los datos llegan automáticamente a Google Sheets.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Construye el formulario y lo conecta a Google Sheets.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo confirma</div><div class="role-text"><ul><li>¿Los campos propuestos están bien? Nombre / Email / Empresa / Cargo / Categoría de interés / Mensaje</li><li>¿Falta algún campo?</li></ul></div></div>
+      </div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve el formulario de sponsors</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/sponsors</span></div>
+        <div class="wf-hdr"><div class="wf-logo"><span>Logo IS 2026</span></div><div class="wf-nav"><div class="wf-nb"><span>Sponsors</span></div></div></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M19</span> Formulario F3</div>
+          <div class="wl xl" style="margin-bottom:5px"></div><div class="wl lg" style="margin-bottom:10px"></div>
+          <div style="background:var(--g);border:1.5px solid var(--b);border-radius:4px;padding:10px">
+            <div class="win"><span>Nombre del contacto</span></div>
+            <div class="win"><span>Email</span></div>
+            <div class="win"><span>Empresa</span></div>
+            <div class="win"><span>Cargo</span></div>
+            <div class="win"><span>Categoría — Premium / Gold / Silver</span></div>
+            <div class="wta"></div>
+            <div class="wbtn" style="width:100%"><span>Enviar interés</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(17,null)" href="#">← Anterior</a><span class="nav-progress">19 de 20</span><a class="nav-btn" onclick="go(19,null)" href="#">Siguiente →</a></div>
+</div>
+
+<!-- M20 -->
+<div class="mv" id="m19">
+  <div class="topbar"><span class="mod-id">M20</span><span class="mod-page">Contacto</span><span class="sheet-tag">Sheet · hoja 7 · Inscripción y Contacto</span></div>
+  <div class="content">
+    <div class="explain">
+      <div><div class="mod-name">Contacto · F4 + mapa</div><div class="mod-what">Página con tres elementos: la información de contacto del evento (email y dirección), un formulario para que cualquier visitante envíe un mensaje, y un mapa de Google Maps con la ubicación exacta de UNAB.</div></div>
+      <div class="role-block">
+        <div class="role andrea"><div class="role-label">Andrea</div><div class="role-text">Construye el formulario F4, inserta el mapa y programa la página.</div></div>
+        <div class="role equipo"><div class="role-label">El equipo entrega</div><div class="role-text"><ul><li>Email oficial del evento</li><li>Dirección exacta de UNAB (para el pin del mapa)</li></ul></div></div>
+      </div>
+    </div>
+    <div class="wf-area">
+      <div class="wf-label">Cómo se ve la página de contacto</div>
+      <div class="wf-frame">
+        <div class="wf-bar"><div class="wf-dot"></div><div class="wf-dot"></div><div class="wf-dot"></div><span class="wf-url">innovasalud2026.cl/contacto</span></div>
+        <div class="wf-hdr"><div class="wf-logo"><span>Logo IS 2026</span></div><div class="wf-nav"><div class="wf-nb"><span>Contacto</span></div></div></div>
+        <div class="wf-sec" style="padding:14px">
+          <div class="wf-sec-label"><span class="mid">M20</span> Contacto F4</div>
+          <div style="display:flex;gap:10px;margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:16px;height:16px;background:var(--g);border:1.5px solid var(--b);border-radius:50%"></div><div class="wl md" style="margin:0;width:120px"></div></div>
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:16px;height:16px;background:var(--g);border:1.5px solid var(--b);border-radius:50%"></div><div class="wl md" style="margin:0;width:140px"></div></div>
+          </div>
+          <div style="display:flex;gap:10px">
+            <div style="flex:1">
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gt);margin-bottom:5px">FORMULARIO · F4</div>
+              <div class="win"><span>Nombre</span></div>
+              <div class="win"><span>Email</span></div>
+              <div class="wta"></div>
+              <div class="wbtn" style="width:100%"><span>Enviar</span></div>
+            </div>
+            <div style="flex:1">
+              <div style="font-family:'DM Mono',monospace;font-size:7px;color:var(--gt);margin-bottom:5px">MAPA UNAB</div>
+              <div class="wmap"><span>🗺 Google Maps</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-arrows"><a class="nav-btn" onclick="go(18,null)" href="#">← Anterior</a><span class="nav-progress">20 de 20</span><a class="nav-btn disabled" href="#">Siguiente →</a></div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+var navItems = document.querySelectorAll('.ni');
+function go(idx, el) {
+  document.querySelectorAll('.mv').forEach(function(s){s.classList.remove('a')});
+  navItems.forEach(function(n){n.classList.remove('a')});
+  document.getElementById('m'+idx).classList.add('a');
+  if (el) { el.classList.add('a'); }
+  else { navItems[idx].classList.add('a'); }
+  window.scrollTo({top:0});
+  return false;
+}
+</script>
+</body>
+</html>
